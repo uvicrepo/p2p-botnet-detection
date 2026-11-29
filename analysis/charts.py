@@ -222,6 +222,33 @@ def fidelity(rows, out):
     save(fig, out)
 
 
+# 8. Comparison: does benign popularity (ultrapeers) change how much dilution bots need?
+COMPARE_FILES = [
+    ("sweep2.csv", "No ultrapeers", BLUE),
+    ("sweep3.csv", "54 ultrapeers (15% of benign peers)", ORANGE),
+    ("sweep3_stress.csv", "20 ultrapeers", AQUA),
+]
+
+
+def ultrapeers_vs_detection(results_dir, out):
+    fig, ax = plt.subplots(figsize=(7, 4.5))
+    ax.set_ylim(0, 105)
+    guessing(ax)
+    series = []
+    for name, label, colour in COMPARE_FILES:
+        rows = load(os.path.join(results_dir, name))
+        series.append((label, colour, dilution_points(rows, "mutual_contacts_auc")))
+    lines(ax, series, end_labels=False)
+    style(ax, f"Dilution vs Detection, With and Without Ultrapeers ({DILUTION_NETWORK} benign peers)",
+          "Dilution: ordinary benign peers among the bots' neighbours", "Detection (AUC)")
+    ax.title.set_fontsize(11)
+    ax.set_xlim(30, 90)
+    ax.xaxis.set_major_formatter(PercentFormatter())
+    ax.yaxis.set_major_formatter(PercentFormatter())
+    legend_below(ax, 2)
+    save(fig, out)
+
+
 CHARTS = {
     "1_dilution_vs_detection": dilution_vs_detection,
     "2_overlap_vs_dilution": overlap_vs_dilution,
@@ -244,6 +271,13 @@ def main():
     for name, draw in CHARTS.items():
         out = os.path.join(args.out_dir, f"{name}.png")
         draw(rows, out)
+        print(f"Saved {out}")
+
+    # The comparison chart needs all three result files in the same folder.
+    results_dir = os.path.dirname(args.results) or "."
+    if all(os.path.exists(os.path.join(results_dir, name)) for name, _, _ in COMPARE_FILES):
+        out = os.path.join(args.out_dir, "8_ultrapeers_vs_detection.png")
+        ultrapeers_vs_detection(results_dir, out)
         print(f"Saved {out}")
 
 
