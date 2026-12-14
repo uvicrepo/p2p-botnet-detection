@@ -7,6 +7,65 @@ CSC579, Fall 2026
 This logbook records the work done on the project, in date order. Each entry lists what was done, what was tested, and what comes next.
 
 ---
+## 2026-12-14
+
+### Done
+
+- Final check of the report. Fixed a wrong section reference and made the repository and website links clickable.
+- Report finalized.
+- Submitted Report.
+
+## 2026-12-13
+
+### Done
+
+- Replied to classmate feedback on the video presentation.
+- Added six figures to the report, including a diagram of the network model.
+- Formatted the report.
+
+## 2026-12-11
+
+### Done
+
+- Revised the report section by section.
+- Checked every claim about the four references against the papers and corrected the errors found.
+- Renamed the repository to p2p-botnet-detection and rewrote the README.
+
+## 2026-12-08
+
+### Done
+
+- Wrote the first full draft of the final report.
+
+## 2026-12-04
+
+### Done
+
+- Made the presentation slides.
+- Changed the title to "Hiding P2P Bots Among Benign Peers: Dilution Versus Structure-Based Detection".
+
+## 2026-11-29
+
+### Done
+
+- Added analysis/charts.py and drew the charts from all three result files.
+
+### Next
+
+Presentation.
+
+## 2026-11-28
+
+### Done
+
+- Finished the second sweep: 36 runs in results/sweep2.csv.
+- Added ultrapeers to the benign network, using values from a Gnutella measurement study.
+- Ran the third sweep: 54 ultrapeers (results/sweep3.csv) and a 20-ultrapeer stress test (results/sweep3_stress.csv).
+- Settled the research question: how much must P2P bots dilute their neighbours with benign peers to evade structure-based detection?
+
+### Next
+
+Charts.
 ---
 ## 2026-11-27
 
